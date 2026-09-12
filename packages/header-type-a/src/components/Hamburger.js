@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "../css/hamburger.module.css";
+import LanguageToggle from "./LanguageToggle";
 
-function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen }) {
+function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen, locale = "ko", pathname = "/" }) {
   const hamburgerRef = useRef(null);
+  const prefix = locale === "en" ? "/en" : "";
 
   useEffect(() => {
     if (hamburgerRef.current) {
@@ -83,7 +85,7 @@ function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen
                                   {/* ::before (일단 구현 안했음) */}
                                   <Link
                                     className={styles.NavigationLink}
-                                    href={`/${item}/${subItem.title}`.toLocaleLowerCase().replace(/\s+/g, '-')}
+                                    href={`${prefix}/${item}/${subItem.title}`.toLocaleLowerCase().replace(/\s+/g, '-')}
                                   >
                                     <span className={styles.NavigationLink_icon}>
                                       <picture>
@@ -105,7 +107,7 @@ function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen
                       <div className={styles.NavigationItem_text}>
                         <Link
                           className={styles.NavigationItem_text_link}
-                          href={`/${item}`.toLocaleLowerCase().replace(/\s+/g, '-')}
+                          href={`${prefix}/${item}`.toLocaleLowerCase().replace(/\s+/g, '-')}
                         >
                           {item}
                         </Link>
@@ -115,6 +117,10 @@ function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen
               )}
             </ul>
           </nav>
+          {/* 언어 전환 (모바일) */}
+          <div className={styles.Page_header_languageToggle}>
+            <LanguageToggle locale={locale} pathname={pathname} />
+          </div>
           {/* 소셜 바 */}
           <div className={styles.Page_header_socialBar}>
             <div className={styles.SocialBar}>

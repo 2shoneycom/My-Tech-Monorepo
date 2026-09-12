@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import styles from './css/publications.module.css';
 
-function Publications({ data = [], loadNext }) {
+function Publications({ data = [], loadNext, locale = "ko" }) {
+  const prefix = locale === "en" ? "/en" : "";
   return (
     <section id="publications" className={styles.top_contianer}>
       {/* ::before */}
@@ -35,7 +36,7 @@ function Publications({ data = [], loadNext }) {
                     </div>
                     {item.category && (
                       <div className={styles.PromoF_category}>
-                        <Link className={styles.Link} href={`/blog/${item.category.toLowerCase()}`}>{item.category}</Link>
+                        <Link className={styles.Link} href={`${prefix}/blog/${item.category.toLowerCase()}`}>{item.category}</Link>
                       </div>
                     )}
                   </div>

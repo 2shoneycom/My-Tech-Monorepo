@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import styles from './css/promoA.module.css';
 
-function PromoA({ item, detailsOn = true, descciptOn = true, categoryOn = true, mediaClassName, titleClassName }) {
+function PromoA({ item, detailsOn = true, descciptOn = true, categoryOn = true, mediaClassName, titleClassName, locale = "ko" }) {
+  const prefix = locale === "en" ? "/en" : "";
   return (
     <div className={styles.PromoA}>
       <div className={`${styles.PromoA_media} ${mediaClassName || ''}`}>
@@ -40,7 +41,7 @@ function PromoA({ item, detailsOn = true, descciptOn = true, categoryOn = true, 
         {
           categoryOn && item.category ?
             <div className={styles.PromoA_category}>
-              <Link className={styles.Link} href={`/blog/${item.category.toLowerCase()}`}>
+              <Link className={styles.Link} href={`${prefix}/blog/${item.category.toLowerCase()}`}>
                 {item.category}
               </Link>
             </div> :

@@ -4,7 +4,7 @@ import SearchResultsModule_aside from '@sean/search-result-module-aside'
 import PromoF from '@sean/promo-f';
 import Link from 'next/link';
 
-function SearchLandingPage({ results = [] }) {
+function SearchLandingPage({ results = [], locale = "ko" }) {
 
   return (
     <main className={styles.SearchLandingPage_main}>
@@ -41,12 +41,14 @@ function SearchLandingPage({ results = [] }) {
                     {results.map((item, index) =>
                       <li className={styles.SearchResultsModule_results_item} key={index}>
                         <PromoF
+                          article_id={item.id}
                           article_category={item.category}
                           article_headLine={item.title}
                           article_subHeadLine={item.subTitle}
                           article_author={item.author}
                           article_date={item.date}
                           airticle_thumbnail={item.thumbnail}
+                          locale={locale}
                         />
                       </li>
                     )}

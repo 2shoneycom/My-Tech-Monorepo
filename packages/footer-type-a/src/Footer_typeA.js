@@ -1,12 +1,13 @@
 import styles from "./css/footerA.module.css";
 import Link from 'next/link';
 
-function Footer_typeA({ logoImg, socialItems }) {
+function Footer_typeA({ logoImg, socialItems, locale = "ko" }) {
+  const prefix = locale === "en" ? "/en" : "";
   const footerMenuItems = [
-    { label: "About", href: "/about" },
-    { label: "Research areas", href: "/#research-areas" },
-    { label: "Blog", href: "/#from-the-blog" },
-    { label: "Publications", href: "/#publications" },
+    { label: "About", href: `${prefix}/about` },
+    { label: "Research areas", href: `${prefix}/#research-areas` },
+    { label: "Blog", href: `${prefix}/#from-the-blog` },
+    { label: "Publications", href: `${prefix}/#publications` },
   ];
   const currentYear = new Date().getFullYear();
 
@@ -14,7 +15,7 @@ function Footer_typeA({ logoImg, socialItems }) {
     <footer id={styles.footer}>
       <div className={styles.footer_body}>
         <div className={styles.footer_logo}>
-          <Link href="/">
+          <Link href={prefix || "/"}>
             <img src={logoImg} alt="sean's tech blog" width="171" height="38"></img>
           </Link>
         </div>
@@ -43,7 +44,7 @@ function Footer_typeA({ logoImg, socialItems }) {
                   <div className={styles.PromoNewsletter_body}>
                     <div className={styles.PromoNewsletter_text}>
                       <div className={styles.PromoNewsletter_title}>
-                        <Link className="Link" href="/">
+                        <Link className="Link" href={prefix || "/"}>
                           Get more from Sean's Tech Blog
                         </Link>
                       </div>

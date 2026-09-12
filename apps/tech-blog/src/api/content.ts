@@ -1,5 +1,6 @@
 import { loadAllPosts, type PostMeta } from "./posts";
 import { loadAllProjects, type ProjectMeta } from "./projects";
+import { type Locale, DEFAULT_LOCALE, localizedPath } from "../lib/locale";
 
 // 홈페이지의 슬라이드 캐러셀 / Featured news / Publications는 "글"과 "프로젝트"를
 // 구분하지 않고 최신순으로 섞어서 보여준다. 두 콘텐츠 타입은 스키마가 달라서
@@ -19,11 +20,11 @@ export interface ContentItem {
   featured: boolean;
 }
 
-function postToContentItem(post: PostMeta): ContentItem {
+function postToContentItem(post: PostMeta, locale: Locale): ContentItem {
   return {
     id: post.id,
     type: "post",
-    href: `/post/${post.id}`,
+    href: localizedPath(`/post/${post.id}`, locale),
     title: post.title,
     subTitle: post.subTitle,
     author: post.author,
@@ -35,11 +36,11 @@ function postToContentItem(post: PostMeta): ContentItem {
   };
 }
 
-function projectToContentItem(project: ProjectMeta): ContentItem {
+function projectToContentItem(project: ProjectMeta, locale: Locale): ContentItem {
   return {
     id: project.id,
     type: "project",
-    href: `/projects/${project.id}`,
+    href: localizedPath(`/projects/${project.id}`, locale),
     title: project.title,
     subTitle: project.description,
     author: "",
@@ -56,19 +57,19 @@ function sortByDateDesc(items: ContentItem[]): ContentItem[] {
 }
 
 // 글 + 프로젝트를 합친 전체 콘텐츠 (분야 상관없이 최신순)
-export function loadAllContent(): ContentItem[] {
+export function loadAllContent(locale: Locale = DEFAULT_LOCALE): ContentItem[] {
   return sortByDateDesc([
-    ...loadAllPosts().map(postToContentItem),
-    ...loadAllProjects().map(projectToContentItem),
+    ...loadAllPosts(locale).map((post) => postToContentItem(post, locale)),
+    ...loadAllProjects(locale).map((project) => projectToContentItem(project, locale)),
   ]);
 }
 
 // frontmatter에 featured: true가 붙은 글/프로젝트만 (최신순)
-export function loadFeaturedContent(): ContentItem[] {
-  return loadAllContent().filter((item) => item.featured);
+export function loadFeaturedContent(locale: Locale = DEFAULT_LOCALE): ContentItem[] {
+  return loadAllContent(locale).filter((item) => item.featured);
 }
 
 // "From the blog"처럼 글만 필요한 곳에서 공용 카드 UI에 맞춰 변환할 때 사용
-export function postsToContentItems(posts: PostMeta[]): ContentItem[] {
-  return posts.map(postToContentItem);
+export function postsToContentItems(posts: PostMeta[], locale: Locale = DEFAULT_LOCALE): ContentItem[] {
+  return posts.map((post) => postToContentItem(post, locale));
 }

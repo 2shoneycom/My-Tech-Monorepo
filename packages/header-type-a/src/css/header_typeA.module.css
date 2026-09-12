@@ -89,12 +89,23 @@
   color: var(--primaryColor);
 }
 
+/* 모바일에서는 햄버거 메뉴 안의 토글을 쓰므로 데스크톱 nav 폭에서만 노출 */
+.flex_container .header_languageToggle {
+  display: none;
+}
+
 @media screen and (min-width: 1025px) {
   .flex_container .header_navigator {
     flex: 1;
     display: flex;
     justify-content: flex-end;
     gap: 2em;
+  }
+
+  .flex_container .header_languageToggle {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
   }
 
   .hamburger_outer_box {

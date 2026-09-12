@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from "./css/header_typeA.module.css";
 import useSmartHeader from "./customHooks/useSmartHeader";
 import Hamburger from "./components/Hamburger";
+import LanguageToggle from "./components/LanguageToggle";
 
-function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems }) {
+function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems, locale = "ko" }) {
   /* [Hamburger Menu] */
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => {
@@ -18,6 +20,9 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
   if (isHidden) {
     headerClass = `${headerClass} ${styles[`header-hidden`]}`;
   }
+
+  const pathname = usePathname();
+  const prefix = locale === "en" ? "/en" : "";
 
   return (
     <div ref={headerRef} className={headerClass}>
@@ -51,7 +56,7 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
           {/* Logo */}
           <Link
             className={styles.header_logo}
-            href="/"
+            href={prefix || "/"}
           >
             <img className={styles.Image} src={logoImg} alt="seans' tech blog"></img>
           </Link>
@@ -88,7 +93,7 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
                               <li className={styles.NavigationGroup_items_item} key={subItem.id}>
                                 <Link
                                   className={styles.NavigationLink}
-                                  href={`/${item}/${subItem.title}`.toLocaleLowerCase().replace(/\s+/g, '-')}
+                                  href={`${prefix}/${item}/${subItem.title}`.toLocaleLowerCase().replace(/\s+/g, '-')}
                                 >
                                   <span className={styles.NavigationLink_icon}>
                                     <picture>
@@ -111,7 +116,7 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
                     <div className={styles.NavigationItem_text}>
                       <Link
                         className={styles.NavigationItem_text_link}
-                        href={`/${item}`.toLocaleLowerCase().replace(/\s+/g, '-')}
+                        href={`${prefix}/${item}`.toLocaleLowerCase().replace(/\s+/g, '-')}
                         key={index}
                       >
                         {item}
@@ -120,6 +125,11 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
                   </div>
                 );
             })}
+          </div>
+
+          {/* Language Toggle */}
+          <div className={styles.header_languageToggle}>
+            <LanguageToggle locale={locale} pathname={pathname} />
           </div>
         </div>
       </div>
@@ -130,6 +140,8 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
         socialItems={socialItems}
         subTitles={subTitles}
         isMenuOpen={isMenuOpen}
+        locale={locale}
+        pathname={pathname}
       />
     </div>
   );

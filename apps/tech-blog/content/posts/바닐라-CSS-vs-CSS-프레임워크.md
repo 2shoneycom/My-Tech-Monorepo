@@ -187,7 +187,7 @@ featured: true
           <figure class="Figure">
             <div class="Figure-media">
               <picture>
-                <img class="Image" data-image-size="figureLarge" alt="monorepo_1.png" src=/images/vanilacss_vs_framework_2.png>
+                <img class="Image" data-image-size="figureLarge" alt="monorepo_1.png" src=/images/vanilacss_vs_framework_2.jpeg>
               </picture>
             </div>
             <div class="Figure-content">
