@@ -25,7 +25,12 @@
   padding: 22px 0;
 }
 
-.SearchResultsModule_filter_header {}
+.SearchResultsModule_filter_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
 
 .SearchResultsModule_filter_title {
   display: block;
@@ -37,7 +42,19 @@
   text-transform: uppercase;
 }
 
-.SearchResultsModule_filters_toggle {}
+/* 모바일에서만 보이는 Filters 펼치기/접기 버튼. 데스크톱은 항상 펼쳐져
+   있으므로 버튼 자체를 숨긴다. */
+.SearchResultsModule_filters_toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid var(--headerBorderColor, #eaeded);
+  border-radius: 50%;
+  cursor: pointer;
+}
 
 @media only screen and (min-width: 768px) {
   .SearchResultsModule_filters_toggle {
@@ -45,31 +62,61 @@
   }
 }
 
-.SearchResultsModule_filters_toggle span {
-  align-self: center;
-  font-family: var(--tertiaryHeadlineFont), Arial, Helvetica, sans-serif;
-  font-size: var(--title-6);
-  font-weight: 700;
-  line-height: 110%;
-  text-transform: uppercase;
+.FiltersToggle_icon,
+.FiltersToggle_icon::before,
+.FiltersToggle_icon::after {
+  content: "";
+}
+
+.FiltersToggle_icon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.FiltersToggle_icon::before,
+.FiltersToggle_icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: var(--primaryTextColor);
+  transform: translate(-50%, -50%);
+}
+
+.FiltersToggle_icon::before {
+  width: 100%;
+  height: 2px;
+}
+
+.FiltersToggle_icon::after {
+  width: 2px;
+  height: 100%;
+  transition: transform .2s ease-in-out;
+}
+
+/* 펼쳐졌을 때는 세로줄을 눌러서 -(minus) 모양으로 */
+.FiltersToggle_icon.open::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  overflow: hidden;
 }
 
 .SearchResultsModule_applied {
-  margin-top: 5px;
+  margin-top: 15px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
 }
-
-.data_mobile_hidden {
-  display: none;
-}
-
-/* @media only screen and (min-width: 768px) {
-  .SearchResultsModule_applied.data_mobile_hidden[data-show] {
-    display: flex;
-  }
-} */
 
 .SearchResultsModule_applied_heading {
   color: var(--primaryTextColor);
@@ -101,14 +148,24 @@
   list-style: none;
 }
 
-.SearchResultsModule_aside_search {
-  position: relative;
+/* 검색창 + 카테고리/태그 필터를 감싸는 영역. 모바일에서는 Filters 토글로
+   접혔다 펼쳐지고, 데스크톱에서는 토글 상태와 무관하게 항상 펼쳐져 있다. */
+.SearchResultsModule_collapsible {
+  display: none;
+}
+
+.SearchResultsModule_collapsible.open {
+  display: block;
 }
 
 @media only screen and (min-width: 768px) {
-  .SearchResultsModule_aside_search.data_mobile_hidden {
+  .SearchResultsModule_collapsible {
     display: block;
   }
+}
+
+.SearchResultsModule_aside_search {
+  position: relative;
 }
 
 .SearchResultsModule_aside_search svg {
@@ -133,7 +190,7 @@
 }
 
 .SearchResultsModule_aside_search_clear {
-  display: none;
+  display: block;
   padding: 3px 5px;
   position: absolute;
   right: 12px;
@@ -246,4 +303,70 @@
   font-size: var(--label-4);
   font-weight: 400;
   line-height: 100%;
+}
+
+/********************************************/
+/********    Search suggestions     *********/
+/********************************************/
+
+.SearchSuggestions {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid var(--headerBorderColor, #eaeded);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(35, 47, 62, 0.12);
+  overflow: hidden;
+}
+
+.SearchSuggestions_item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  color: var(--primaryTextColor);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.SearchSuggestions_item:hover {
+  background-color: var(--aboveBgColor, #fafafa);
+  color: var(--primaryColor);
+}
+
+/********************************************/
+/********     Applied filters       *********/
+/********************************************/
+
+.AppliedFilter {
+  margin: 0 8px 8px 0;
+}
+
+.AppliedFilter_remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--aboveBgColor, #fafafa);
+  border: 1px solid var(--headerBorderColor, #eaeded);
+  border-radius: 999px;
+  color: var(--primaryTextColor);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.AppliedFilter_remove:hover {
+  border-color: var(--primaryColor);
+  color: var(--primaryColor);
+}
+
+.AppliedFilter_remove span {
+  font-size: 14px;
+  line-height: 1;
 }

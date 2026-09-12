@@ -33,10 +33,6 @@
   display: block;
 }
 
-.SearchResultsModule_form {
-  width: 100%;
-}
-
 .SearchResultsModule_ajax {}
 
 .SearchResultsModule_filters {}
@@ -147,79 +143,19 @@
   flex-wrap: wrap;
 }
 
-.SearchResultsModule_previousPage {
-  margin-right: 10px;
-}
-
-.SearchResultsModule_previousPage span {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-  border: 1px solid var(--primaryColor);
-  border-radius: 50%;
-  border-color: #d5dbdb;
-  font-size: 12px;
-  letter-spacing: -.25px;
-  line-height: 1.83;
-  text-align: center;
-  cursor: default;
-}
-
-@media only screen and (min-width: 768px) {
-  .SearchResultsModule_previousPage span {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-}
-
-.SearchResultsModule_previousPage span svg {
-  width: 9px;
-  height: 14px;
-  fill: #d5dbdb;
-  transform: translate(-2px) rotate(180deg);
-}
-
 .SearchPagination_previousPage {
   margin: 0 10px 0 0;
-}
-
-.SearchPagination_previousPage a {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-  border: 1px solid var(--primaryColor);
-  border-radius: 50%;
-  font-size: 12px;
-  letter-spacing: -.25px;
-  line-height: 1.83;
-  text-align: center;
-  cursor: pointer;
-}
-
-.SearchPagination_previousPage.currentPage a {
-  border-color: var(--secondaryColor);
-}
-
-@media only screen and (min-width: 768px) {
-  .SearchPagination_previousPage a {
-    width: 40px;
-    height: 40px;
-    font-size: 14px;
-  }
 }
 
 .SearchPagination_nextPage {
   margin: 0 10px 0 0;
 }
 
-.SearchPagination_nextPage a {
+.SearchPagination_separator {
+  margin: 0 10px 10px 0;
+}
+
+.PaginationButton {
   width: 32px;
   height: 32px;
   display: flex;
@@ -228,6 +164,8 @@
   background: #fff;
   border: 1px solid var(--primaryColor);
   border-radius: 50%;
+  color: inherit;
+  font-family: inherit;
   font-size: 12px;
   letter-spacing: -.25px;
   line-height: 1.83;
@@ -235,53 +173,43 @@
   cursor: pointer;
 }
 
+.SearchPagination_previousPage.currentPage .PaginationButton {
+  border-color: var(--secondaryColor);
+}
+
+.PaginationButton:disabled {
+  border-color: #d5dbdb;
+  color: #d5dbdb;
+  cursor: default;
+}
+
+.PaginationButton svg {
+  width: 9px;
+  height: 14px;
+  fill: var(--primaryColor);
+}
+
+.PaginationButton:disabled svg {
+  fill: #d5dbdb;
+}
+
+.SearchPagination_previousPage .PaginationButton svg {
+  transform: translate(-2px) rotate(180deg);
+}
+
+.SearchResultsModule_nextPage .PaginationButton svg {
+  transform: translate(2px);
+}
+
 @media only screen and (min-width: 768px) {
-  .SearchPagination_nextPage a {
+  .PaginationButton {
     width: 40px;
     height: 40px;
     font-size: 14px;
   }
 }
 
-.SearchPagination_separator {
-  margin: 0 10px 10px 0;
-}
-
-.SearchResultsModule_nextPage a {
-  width: 30px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-  border: 1px solid var(--primaryColor);
-  border-radius: 50%;
-  font-size: 12px;
-  letter-spacing: -.25px;
-  line-height: 1.83;
-  text-align: center;
-  cursor: pointer;
-}
-
-@media only screen and (min-width: 786px) {
-  .SearchResultsModule_nextPage a {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-}
-
-.SearchResultsModule_nextPage a svg {
-  fill: var(--primaryColor);
-}
-
-.SearchResultsModule_nextPage svg {
-  width: 9px;
-  height: 14px;
-  transform: translate(2px);
-}
-
-.SearchResultsModule_nextPage a span {
+.SearchResultsModule_nextPage .PaginationButton span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -290,4 +218,11 @@
   clip: rect(0, 0, 0, 0);
   border: 0;
   overflow: hidden;
+}
+
+.SearchResultsModule_empty {
+  padding: 60px 0;
+  color: var(--secondaryTextColor, #6c7778);
+  font-size: var(--body-1, 1.6rem);
+  text-align: center;
 }
