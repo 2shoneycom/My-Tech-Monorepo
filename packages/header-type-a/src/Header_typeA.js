@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import styles from "./css/header_typeA.module.css";
 import useSmartHeader from "./customHooks/useSmartHeader";
 import Hamburger from "./components/Hamburger";
-import LanguageToggle from "./components/LanguageToggle";
+import LanguageSelect from "./components/LanguageSelect";
 
 function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems, locale = "ko" }) {
   /* [Hamburger Menu] */
@@ -127,9 +127,9 @@ function Header_typeA({ logoImg, menuItems, subMenuItems, subTitles, socialItems
             })}
           </div>
 
-          {/* Language Toggle */}
+          {/* Language Select */}
           <div className={styles.header_languageToggle}>
-            <LanguageToggle locale={locale} pathname={pathname} />
+            <LanguageSelect locale={locale} pathname={pathname} align="right" />
           </div>
         </div>
       </div>

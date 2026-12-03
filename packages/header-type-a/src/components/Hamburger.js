@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "../css/hamburger.module.css";
-import LanguageToggle from "./LanguageToggle";
+import LanguageSelect from "./LanguageSelect";
 
 function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen, locale = "ko", pathname = "/" }) {
   const hamburgerRef = useRef(null);
@@ -119,7 +119,7 @@ function Hamburger({ menuItems, subMenuItems, socialItems, subTitles, isMenuOpen
           </nav>
           {/* 언어 전환 (모바일) */}
           <div className={styles.Page_header_languageToggle}>
-            <LanguageToggle locale={locale} pathname={pathname} />
+            <LanguageSelect locale={locale} pathname={pathname} align="left" />
           </div>
           {/* 소셜 바 */}
           <div className={styles.Page_header_socialBar}>
